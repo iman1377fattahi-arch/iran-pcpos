@@ -1,4 +1,6 @@
-# saman-pcpos (Python)
+# iran-pcpos (Python)
+
+*(formerly `saman-pcpos`; GitHub redirects the old address)*
 
 > **Terminals:** SEP (Saman) is the full, tested driver. **Mellat** and **Parsian** (PEC) are small *experimental, purchase-only* drivers — see [`docs/MELLAT_PARSIAN.md`](docs/MELLAT_PARSIAN.md). / سامان: درایور کامل؛ مللت و پارسیان: آزمایشی و فقط خرید.
 
@@ -15,18 +17,18 @@
 
 ## Install / نصب
 ```bash
-pip install git+https://github.com/iman1377fattahi-arch/saman-pcpos
+pip install git+https://github.com/iman1377fattahi-arch/iran-pcpos
 ```
-or just copy `src/saman_pcpos/` into your project.
+or just copy `src/iran_pcpos/` into your project.
 
 ## Quick start / شروع سریع
 ```bash
-saman-pcpos test 192.168.1.50 1197   # connection test (no money, no card)   [or: python -m saman_pcpos test ...]
-saman-pcpos ops  192.168.1.50 1197   # which operations this terminal allows (no money)
+iran-pcpos test 192.168.1.50 1197   # connection test (no money, no card)   [or: python -m iran_pcpos test ...]
+iran-pcpos ops  192.168.1.50 1197   # which operations this terminal allows (no money)
 ```
 
 ```python
-import saman_pcpos as saman
+from iran_pcpos import saman
 
 # 50,000 Rial purchase. The customer swipes the card on the terminal.
 r = saman.purchase("192.168.1.50", 1197, 50000)
@@ -37,7 +39,7 @@ elif "result_code" in r:
 else:
     print("UNKNOWN - check the terminal receipt, do NOT charge again:", r["result_text"])
 
-# Utility bill by bill ID + payment ID (see saman_pcpos.bill_ids to validate them first)
+# Utility bill by bill ID + payment ID (see iran_pcpos.bill_ids to validate them first)
 saman.service("192.168.1.50", 1197, "bill_pay", "", bill_id="...", pay_id="...")
 
 # Mobile top-up, MCI bill inquiry / payment (by phone number)
@@ -48,7 +50,7 @@ saman.service("192.168.1.50", 1197, "mci_pay", "09120000000", bill_type=1)
 Amounts are in **Rial**. All calls block until the customer finishes on the terminal (default timeout 100 s).
 
 ```python
-from saman_pcpos import bill_ids
+from iran_pcpos import bill_ids
 bill_ids.validate(bill_id, pay_id)   # -> {'bill','pay','amount','kind'} or None (checks both check digits)
 bill_ids.from_barcode("26 digits")   # same, from the bill barcode
 ```
@@ -69,7 +71,7 @@ If you try the ⚠️ operations, please open an issue with what you saw (mask c
 
 ## Mellat and Parsian (experimental, purchase only) / مللت و پارسیان (آزمایشی)
 ```python
-from saman_pcpos import mellat, parsian
+from iran_pcpos import mellat, parsian
 r = mellat.purchase("192.168.1.60", 1024, 50000)    # Rial
 r = parsian.purchase("192.168.1.61", 8080, 50000)
 # same rules as Saman: no r["result_code"] => UNKNOWN, check the receipt, never retry blindly

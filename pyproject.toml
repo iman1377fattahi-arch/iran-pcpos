@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "saman-pcpos"
-version = "0.2.0"
+name = "iran-pcpos"
+version = "0.3.0"
 description = "Unofficial Python PC-POS drivers and protocol notes for Iranian terminals: SEP (Saman) SSP1126, plus experimental Mellat and Parsian"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -19,11 +19,11 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-saman-pcpos = "saman_pcpos.driver:main"
+iran-pcpos = "iran_pcpos.saman:main"
 
 [project.urls]
-Homepage = "https://github.com/iman1377fattahi-arch/saman-pcpos"
-Issues = "https://github.com/iman1377fattahi-arch/saman-pcpos/issues"
+Homepage = "https://github.com/iman1377fattahi-arch/iran-pcpos"
+Issues = "https://github.com/iman1377fattahi-arch/iran-pcpos/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

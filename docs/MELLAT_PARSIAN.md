@@ -52,7 +52,7 @@ Reply: outer `RS`, inside it `RS` = result code, `AM` amount, `TI` `YYYYMMDD-HHM
 
 ## Usage
 ```python
-from saman_pcpos import mellat, parsian
+from iran_pcpos import mellat, parsian
 
 r = mellat.purchase("192.168.1.60", 1024, 50000)    # default port seen: 1024
 r = parsian.purchase("192.168.1.61", 8080, 50000)   # default port seen: 8080

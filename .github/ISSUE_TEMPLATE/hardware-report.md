@@ -10,7 +10,7 @@ labels: hardware
 
 - Terminal model / firmware:
 - Operation (purchase / top-up / bill by IDs / MCI inquiry / MCI pay / connection test / authorized operations):
-- Library version (`saman_pcpos.__version__`):
+- Library version (`iran_pcpos.__version__`):
 
 **What you expected**
 

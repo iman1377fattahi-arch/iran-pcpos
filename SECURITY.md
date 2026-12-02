@@ -7,7 +7,7 @@ This project talks to payment terminals, so security and safety reports matter.
 Please **do not** open a public issue for a security problem. Report it privately:
 
 * GitHub: **Security → Report a vulnerability** on this repository, or
-* e-mail: **info@imanpaydar.ir** (subject: `saman-pcpos security`)
+* e-mail: **info@imanpaydar.ir** (subject: `iran-pcpos security`)
 
 Include what you found, how to reproduce it (use the fake terminal in `tests/` if you can), and the version. Please never include real card numbers, terminal IDs, IP addresses or customer data.
 We will reply as soon as we can and credit you in the changelog if you wish.

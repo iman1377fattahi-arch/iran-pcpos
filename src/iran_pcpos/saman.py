@@ -15,8 +15,8 @@ said so clearly. Everything else returns NO result_code, so the caller treats it
 "unknown" and a human checks the receipt before charging again.
 
 Command line (no money involved):
-    python -m saman_pcpos test 192.168.1.50 1197    # connection test
-    python -m saman_pcpos ops  192.168.1.50 1197    # which operations the terminal allows
+    iran-pcpos test 192.168.1.50 1197    # connection test   (same as: python -m iran_pcpos test ...)
+    iran-pcpos ops  192.168.1.50 1197    # which operations the terminal allows
 """
 import socket
 import sys
@@ -452,10 +452,12 @@ def service(ip: str, port: int, op: str, number: str, bill_type: int = 1, timeou
 
 
 def main(argv=None) -> None:
-    """Command line entry point (also installed as `saman-pcpos`)."""
+    """Command line entry point (also installed as `iran-pcpos`)."""
     import json
     global LOG_PATH
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "saman":  # `iran-pcpos saman test ...` also works
+        args = args[1:]
     if "--log" in args:
         i = args.index("--log")
         LOG_PATH = Path(args[i + 1])

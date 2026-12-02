@@ -7,7 +7,7 @@ Use the "Hardware report" issue template. Include:
 * terminal model and firmware version (e.g. SSP1126 / 10.x),
 * the operation (purchase, top-up, bill by IDs, MCI…),
 * what you expected and what the terminal returned (`result_code`, `result_text`),
-* the frame log only if needed (`python -m saman_pcpos test <ip> --log frames.log`) **after removing** any card data.
+* the frame log only if needed (`python -m iran_pcpos test <ip> --log frames.log`) **after removing** any card data.
 
 **Never post:** card numbers, terminal IDs, IP addresses, customer names or phone numbers, bill IDs of real customers. Use made-up values (see `bill_ids.make_pair`).
 

@@ -6,7 +6,7 @@ import threading
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from saman_pcpos import mellat, parsian  # noqa: E402
+from iran_pcpos import mellat, parsian  # noqa: E402
 
 
 class Fake:
