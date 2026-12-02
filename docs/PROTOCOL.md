@@ -63,7 +63,7 @@ The inquiry amount may come back with thousands separators (e.g. `955,000`): str
 **Definite failures** (no money moved): `01 02 04 07 09 12 30 33 38 51 55 57 58 61 69 71 75 78 79 98 99`. Any other non-`00` code, a lost connection, a bad MAC or a missing final `17` after `00` must be treated as **unknown**.
 
 ## Bill IDs (public Iranian scheme)
-See `bill_ids.py`. Weights 2..7 repeated from the right, modulo 11 (remainder 0/1 → 0, else 11 − remainder). Payment ID: 2nd-to-last digit checks `pay[:-2]`, last digit checks `bill + pay[:-1]`. Amount (Rial) = `pay[:-5] × 1000`. Bill type = 2nd-to-last digit of the bill ID. Barcode = 26 digits (bill ID padded to 13 + payment ID padded to 13).
+See `src/saman_pcpos/bill_ids.py`. Weights 2..7 repeated from the right, modulo 11 (remainder 0/1 → 0, else 11 − remainder). Payment ID: 2nd-to-last digit checks `pay[:-2]`, last digit checks `bill + pay[:-1]`. Amount (Rial) = `pay[:-5] × 1000`. Bill type = 2nd-to-last digit of the bill ID. Barcode = 26 digits (bill ID padded to 13 + payment ID padded to 13).
 
 ---
 ## خلاصه‌ی فارسی

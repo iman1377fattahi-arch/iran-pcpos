@@ -8,9 +8,9 @@ import sys
 import threading
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import saman_pcpos as s  # noqa: E402
-import bill_ids  # noqa: E402
+from saman_pcpos import bill_ids  # noqa: E402
 
 
 def frame(fields: dict, corrupt_mac: bool = False) -> bytes:

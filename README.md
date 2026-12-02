@@ -11,10 +11,16 @@
 * Python 3.8+, **no third-party packages** (DES for the message MAC is implemented in the file).
 * The terminal must be on the same network and have its PC-POS/TCP mode enabled (default port **1197**). Ask your PSP/bank to enable it and to enable the operations you need (see `ops` below).
 
+## Install / نصب
+```bash
+pip install git+https://github.com/iman1377fattahi-arch/saman-pcpos
+```
+or just copy `src/saman_pcpos/` into your project.
+
 ## Quick start / شروع سریع
 ```bash
-python saman_pcpos.py test 192.168.1.50 1197   # connection test (no money, no card)
-python saman_pcpos.py ops  192.168.1.50 1197   # which operations this terminal allows (no money)
+saman-pcpos test 192.168.1.50 1197   # connection test (no money, no card)   [or: python -m saman_pcpos test ...]
+saman-pcpos ops  192.168.1.50 1197   # which operations this terminal allows (no money)
 ```
 
 ```python
@@ -29,7 +35,7 @@ elif "result_code" in r:
 else:
     print("UNKNOWN - check the terminal receipt, do NOT charge again:", r["result_text"])
 
-# Utility bill by bill ID + payment ID (see bill_ids.py to validate them first)
+# Utility bill by bill ID + payment ID (see saman_pcpos.bill_ids to validate them first)
 saman.service("192.168.1.50", 1197, "bill_pay", "", bill_id="...", pay_id="...")
 
 # Mobile top-up, MCI bill inquiry / payment (by phone number)
@@ -40,7 +46,7 @@ saman.service("192.168.1.50", 1197, "mci_pay", "09120000000", bill_type=1)
 Amounts are in **Rial**. All calls block until the customer finishes on the terminal (default timeout 100 s).
 
 ```python
-import bill_ids
+from saman_pcpos import bill_ids
 bill_ids.validate(bill_id, pay_id)   # -> {'bill','pay','amount','kind'} or None (checks both check digits)
 bill_ids.from_barcode("26 digits")   # same, from the bill barcode
 ```
@@ -75,6 +81,9 @@ The tests use an in-process **fake terminal**: no hardware, no money. They also 
 ## Credits / منابع
 * Protocol description: [vhidvz/saman-payment-pos](https://github.com/vhidvz/saman-payment-pos) (MIT) — see `NOTICE`.
 * Real-terminal verification and the extra operations (bill by IDs, MCI, top-up) were worked out and tested for an office accounting system.
+
+## Contributing and security
+Hardware reports are the most useful contribution: see [`CONTRIBUTING.md`](CONTRIBUTING.md). Security problems: [`SECURITY.md`](SECURITY.md) (private report or info@imanpaydar.ir).
 
 ## License
 MIT — see `LICENSE`.
