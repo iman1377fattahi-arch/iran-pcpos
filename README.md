@@ -1,10 +1,12 @@
 # saman-pcpos (Python)
 
+> **Terminals:** SEP (Saman) is the full, tested driver. **Mellat** and **Parsian** (PEC) are small *experimental, purchase-only* drivers — see [`docs/MELLAT_PARSIAN.md`](docs/MELLAT_PARSIAN.md). / سامان: درایور کامل؛ مللت و پارسیان: آزمایشی و فقط خرید.
+
 **EN** — A small, dependency-free Python driver for the **SEP (Saman Electronic Payment) PC-POS protocol (SSP1126)**: card purchase, connection test, authorized operations, mobile top-up, MCI (Hamrah-e Aval) bill inquiry/payment, and utility-bill payment by *bill ID + payment ID* — plus a helper to validate Iranian bill IDs and read the 26-digit bill barcode.
 
 **FA** — درایور ساده و بدون وابستگی پایتون برای **پروتکل PC-POS سامان کیش (SEP، نسخه‌ی SSP1126)**: خرید با کارت، آزمایش اتصال، فهرست عملیات مجاز، شارژ موبایل، استعلام و پرداخت قبض همراه اول، و پرداخت قبض با شناسه‌ی قبض و شناسه‌ی پرداخت؛ به‌علاوه‌ی ابزار بررسی شناسه‌ی قبض و خواندن بارکد ۲۶ رقمی.
 
-> ⚠️ **Unofficial / غیررسمی.** This is based on a community, reverse-engineered description of the protocol and on experiments with a real terminal. It is **not** vendor documentation and is **not affiliated** with Saman Bank or SEP. It moves real money: read [Safety](#safety--ایمنی) and test with small amounts. No warranty (see `LICENSE`).
+> ⚠️ **Unofficial / غیررسمی.** This is based on a community, reverse-engineered description of the protocol and on experiments with a real terminal. It is **not** vendor documentation and is **not affiliated** with Saman Bank, SEP, Bank Mellat, Parsian or PEC. It moves real money: read [Safety](#safety--ایمنی) and test with small amounts. No warranty (see `LICENSE`).
 > این پروژه بر پایه‌ی توضیح مهندسی‌معکوس‌شده‌ی جامعه و آزمایش روی یک دستگاه واقعی نوشته شده و مستند رسمی شرکت نیست. با پول واقعی کار می‌کند؛ ابتدا بخش ایمنی را بخوانید و با مبلغ کم امتحان کنید.
 
 ## Requirements / نیازها
@@ -64,6 +66,15 @@ One SEP terminal (SSP1126 firmware 10.x). See [`docs/PROTOCOL.md`](docs/PROTOCOL
 | Bill by IDs `400000` | ⚠️ implemented from the protocol table; **not verified** on a real terminal |
 
 If you try the ⚠️ operations, please open an issue with what you saw (mask card numbers and personal data).
+
+## Mellat and Parsian (experimental, purchase only) / مللت و پارسیان (آزمایشی)
+```python
+from saman_pcpos import mellat, parsian
+r = mellat.purchase("192.168.1.60", 1024, 50000)    # Rial
+r = parsian.purchase("192.168.1.61", 8080, 50000)
+# same rules as Saman: no r["result_code"] => UNKNOWN, check the receipt, never retry blindly
+```
+Verified on real terminals: a successful sale and a customer cancel. Every other result code was never observed and is reported as **unknown**. Details: [`docs/MELLAT_PARSIAN.md`](docs/MELLAT_PARSIAN.md).
 
 ## Tests / آزمون
 ```bash

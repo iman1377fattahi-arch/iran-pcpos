@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "saman-pcpos"
-version = "0.1.0"
-description = "Unofficial Python driver and protocol notes for the SEP (Saman) SSP1126 PC-POS protocol"
+version = "0.2.0"
+description = "Unofficial Python PC-POS drivers and protocol notes for Iranian terminals: SEP (Saman) SSP1126, plus experimental Mellat and Parsian"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-keywords = ["saman", "sep", "pos", "pcpos", "iran", "payment", "iso8583"]
+keywords = ["saman", "sep", "mellat", "parsian", "pos", "pcpos", "iran", "payment", "iso8583"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",

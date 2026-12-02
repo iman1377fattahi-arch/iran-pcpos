@@ -1,6 +1,6 @@
 # SEP SSP1126 PC-POS protocol notes (unofficial)
 
-Community knowledge + experiments on a real terminal. Not vendor documentation. Corrections welcome.
+Community knowledge + experiments on a real terminal. (Mellat and Parsian: see MELLAT_PARSIAN.md.) Not vendor documentation. Corrections welcome.
 خلاصه‌ی فارسی در انتهای این فایل است.
 
 ## Transport and framing
